@@ -1,0 +1,12 @@
+services:
+  ollama:
+    build: .
+    container_name: ollama-calendar
+    ports:
+      - "11435:11434"
+    volumes:
+      - ollama_models:/root/.ollama
+    restart: unless-stopped
+
+volumes:
+  ollama_models:
